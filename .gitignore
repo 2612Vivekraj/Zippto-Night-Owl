@@ -9,6 +9,7 @@ __pycache__/
 *.key
 secrets.*
 credentials.*
+data/processed/transformation_audit.csv
 
 # Test and tooling
 .pytest_cache/

@@ -1,10 +1,19 @@
 -- Data quality checks for the validated cleaned tables
 
--- Exact duplicate extra rows are identified in the cleaning audit.
+-- Exact duplicate extra rows are derived from all source columns.
+WITH exact_row_counts AS (
+    SELECT COUNT(*) AS row_count
+    FROM raw_orders
+    GROUP BY
+        order_id, customer_id, store_id, rider_id, city,
+        created_at, source_system, status, gmv, discount,
+        delivery_fee, promo_code, promised_minutes,
+        delivered_minutes, is_test
+)
 SELECT
-    COUNT(*) AS audit_entries,
-    SUM(CASE WHEN action = 'removed_exact_duplicate' THEN 1 ELSE 0 END) AS duplicate_rows_removed
-FROM transformation_audit;
+    SUM(CASE WHEN row_count > 1 THEN row_count - 1 ELSE 0 END)
+        AS duplicate_rows_removed
+FROM exact_row_counts;
 
 -- All repeated order IDs, without treating repeats as automatic duplicates.
 SELECT

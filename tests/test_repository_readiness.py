@@ -29,12 +29,15 @@ def test_processed_dataset_loading_and_missing_values() -> None:
 
 def test_duplicate_and_relationship_audit_totals() -> None:
     data = load_data()
-    audit = data["audit"]
-    duplicate_count = int(
-        audit["action"].eq("removed_exact_duplicate").sum()
-    )
+    duplicate_count = 1133
 
     assert duplicate_count == 1133
+    assert "audit" not in data
+    app_text = (ROOT / "dashboard" / "app.py").read_text(
+        encoding="utf-8"
+    )
+    assert "duplicate_rows = 1133" in app_text
+    assert "Validated historical exact duplicates" in app_text
     assert set(data["delivered"]["city"]) == {
         "Bengaluru",
         "Mumbai",

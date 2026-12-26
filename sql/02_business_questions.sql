@@ -173,8 +173,18 @@ FROM totals
 JOIN refund_totals USING (period);
 
 -- 10. Duplicate order rows removed.
-SELECT SUM(CASE WHEN action = 'removed_exact_duplicate' THEN 1 ELSE 0 END) AS duplicate_order_rows_removed
-FROM transformation_audit;
+WITH exact_row_counts AS (
+    SELECT COUNT(*) AS row_count
+    FROM raw_orders
+    GROUP BY
+        order_id, customer_id, store_id, rider_id, city,
+        created_at, source_system, status, gmv, discount,
+        delivery_fee, promo_code, promised_minutes,
+        delivered_minutes, is_test
+)
+SELECT SUM(CASE WHEN row_count > 1 THEN row_count - 1 ELSE 0 END)
+       AS duplicate_order_rows_removed
+FROM exact_row_counts;
 
 -- 11. Raw rows stamped in UTC.
 SELECT COUNT(*) AS raw_utc_timestamp_rows

@@ -10,7 +10,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.cleaning import (
-    AUDIT_FIELDS,
     PROCESSED_DIR,
     RAW_DIR,
     CITY_MAPPING,
@@ -90,7 +89,6 @@ def main() -> None:
     )
     write_csv(PROCESSED_DIR / "cancelled_orders.csv", cleaned_fields, cancelled)
     write_csv(PROCESSED_DIR / "test_orders.csv", cleaned_fields, test_orders)
-    write_csv(PROCESSED_DIR / "transformation_audit.csv", AUDIT_FIELDS, audit)
 
     write_csv(PROCESSED_DIR / "customers.csv", customer_fields + ["city_original"], customers)
     write_csv(PROCESSED_DIR / "stores.csv", store_fields + ["city_original"], stores)

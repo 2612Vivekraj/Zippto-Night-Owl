@@ -49,7 +49,6 @@ def main() -> None:
     customers = read_csv("customers.csv")
     experiment = read_csv("experiment_assignment.csv")
     rider_cost = read_csv("cost_rider_by_hour.csv", RAW_DIR)
-    audit = read_csv("transformation_audit.csv")
     raw_orders = read_csv("orders.csv", RAW_DIR)
 
     with (RAW_DIR / "cost_sheet.json").open("r", encoding="utf-8") as handle:
@@ -80,7 +79,6 @@ def main() -> None:
     customers.to_sql("customers", connection, index=False, if_exists="replace")
     experiment.to_sql("experiment_assignment", connection, index=False, if_exists="replace")
     rider_cost.to_sql("rider_cost_by_hour", connection, index=False, if_exists="replace")
-    audit.to_sql("transformation_audit", connection, index=False, if_exists="replace")
     raw_orders.to_sql("raw_orders", connection, index=False, if_exists="replace")
 
     sql_file = (PROJECT_ROOT / "sql" / "02_business_questions.sql").read_text(encoding="utf-8")
@@ -233,7 +231,14 @@ def main() -> None:
         )
 
     # 10. Duplicate rows removed.
-    duplicate_count = int((audit["action"] == "removed_exact_duplicate").sum())
+    exact_duplicate_count = (
+        raw_orders.groupby(list(raw_orders.columns), dropna=False)
+        .size()
+        .sub(1)
+        .clip(lower=0)
+        .sum()
+    )
+    duplicate_count = int(exact_duplicate_count)
     reconcile("Q10 duplicates", duplicate_count, int(sql_results["10"][0][0]))
 
     # 11. Raw UTC rows.

@@ -25,7 +25,6 @@ def load_data() -> dict[str, pd.DataFrame]:
     stores = pd.read_csv(PROCESSED / "stores.csv")
     assignment = pd.read_csv(PROCESSED / "experiment_assignment.csv")
     rider_cost = pd.read_csv(RAW / "cost_rider_by_hour.csv")
-    audit = pd.read_csv(PROCESSED / "transformation_audit.csv")
     raw_orders = pd.read_csv(RAW / "orders.csv")
     cleaning_summary = pd.read_csv(ROOT / "reports" / "cleaning_validation_summary.csv")
     experiment = pd.read_csv(ROOT / "reports" / "experiment_results.csv")
@@ -76,7 +75,6 @@ def load_data() -> dict[str, pd.DataFrame]:
         "stores": stores,
         "assignment": assignment,
         "rider_cost": rider_cost,
-        "audit": audit,
         "raw_orders": raw_orders,
         "cleaning_summary": cleaning_summary,
         "experiment": experiment,
