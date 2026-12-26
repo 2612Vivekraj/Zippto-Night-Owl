@@ -32,3 +32,5 @@ Thumbs.db
 *.log
 *.tmp
 *.bak
+
+data/processed/transformation_audit.csv
