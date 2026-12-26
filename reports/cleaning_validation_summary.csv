@@ -1,0 +1,9 @@
+﻿check,affected_rows,comparison_rows,interpretation
+refund_linked_to_delivered_id,10086,10086,Refund suffix base matches a delivered order ID.
+refund_unlinked,0,10086,Refund has no matching delivered base order ID.
+refund_id_collisions,0,10086,Refund suffix ID collides with a delivered order ID.
+missing_customer_relationship_rows,0,338205,Cleaned rows with no customer dimension match.
+missing_store_relationship_rows,0,338205,Cleaned rows with no store dimension match.
+missing_rider_relationship_rows,0,338205,Cleaned rows with no rider dimension match.
+invalid_amount_rows,0,338205,Cleaned rows with invalid numeric amount fields.
+invalid_delivered_duration_rows,0,319394,Delivered rows with missing or negative durations.

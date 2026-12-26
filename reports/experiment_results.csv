@@ -1,0 +1,22 @@
+﻿metric,free_delivery,control,absolute_difference,percentage_lift,p_value,ci95_low,ci95_high,method
+Sample size - free_delivery,21098,,,,,,,Assigned customer count
+Sample size - control,,20902,,,,,,Assigned customer count
+Randomization balance - Bengaluru share,0.343871,0.340589,0.003282,,,,,Descriptive share; chi-square at city level
+Randomization balance - Gurugram share,0.176747,0.181705,-0.004958,,,,,Descriptive share; chi-square at city level
+Randomization balance - Hyderabad share,0.176652,0.178500,-0.001848,,,,,Descriptive share; chi-square at city level
+Randomization balance - Mumbai share,0.302730,0.299206,0.003524,,,,,Descriptive share; chi-square at city level
+Randomization balance - city chi-square,,,,,0.4924894781,,,"Pearson chi-square, statistic=2.406157"
+Randomization balance - signup before launch,1.000000,1.000000,0.000000,0.000000,1,,,Two-proportion z-test
+Night conversion rate,0.215281,0.211750,0.003531,1.667531,0.3772794577,-0.004307,0.011369,Two-proportion z-test; 95% CI for absolute difference; Wilson group CIs
+Night orders per assigned user,0.752394,0.655009,0.097385,14.867657,1.684730547e-10,0.066378,0.126868,bootstrap mean difference; Welch p-value=1.684730547e-10; customer-level bootstrap CIs
+Ordering frequency among night converters,3.494936,3.093312,0.401624,12.983620,3.43653919e-29,0.330612,0.471559,bootstrap mean difference; Welch p-value=3.43653919e-29; customer-level bootstrap CIs
+Night average order value per converter,473.875888,474.431427,-0.555539,-0.117096,0.856272368,-6.386820,5.753404,bootstrap mean difference; Welch p-value=0.856272368; customer-level bootstrap CIs
+Contribution margin per assigned user,-71.387883,-59.740875,-11.647008,19.495878,2.867603923e-41,-13.416110,-9.982179,bootstrap mean difference; Welch p-value=2.867603923e-41; customer-level bootstrap CIs
+Week 1 - night orders per assigned user,0.109394,0.079801,0.029593,37.083856,3.212146716e-14,,,Customer-level weekly converter two-proportion z-test
+Week 2 - night orders per assigned user,0.101100,0.079323,0.021777,27.453828,4.950567e-08,,,Customer-level weekly converter two-proportion z-test
+Week 3 - night orders per assigned user,0.096028,0.085925,0.010103,11.758268,0.02218266226,,,Customer-level weekly converter two-proportion z-test
+Week 4 - night orders per assigned user,0.090909,0.079705,0.011204,14.056532,0.003253465199,,,Customer-level weekly converter two-proportion z-test
+Week 5 - night orders per assigned user,0.089013,0.080854,0.008160,10.091918,0.03406393791,,,Customer-level weekly converter two-proportion z-test
+Week 6 - night orders per assigned user,0.092378,0.082050,0.010329,12.588561,0.009859856069,,,Customer-level weekly converter two-proportion z-test
+Week 7 - night orders per assigned user,0.088492,0.082672,0.005820,7.040255,0.09080769731,,,Customer-level weekly converter two-proportion z-test
+Week 8 - night orders per assigned user,0.085079,0.084681,0.000398,0.470310,0.3326448829,,,Customer-level weekly converter two-proportion z-test

@@ -1,0 +1,118 @@
+{
+  "before_after": {
+    "audit_entries": 554660,
+    "cleaned_non_test_rows": 338205,
+    "conflicting_repeated_order_id_groups": 2569,
+    "delivered_orders": 319394,
+    "exact_duplicate_extra_rows": 1133,
+    "invalid_amount_rows": 0,
+    "invalid_delivered_duration_rows": 0,
+    "missing_customer_relationship_rows": 0,
+    "missing_rider_relationship_rows": 0,
+    "missing_store_relationship_rows": 0,
+    "negative_non_refund_gmv_rows": 0,
+    "raw_rows": 340249,
+    "refund_transactions": 10086,
+    "repeated_order_id_extra_rows": 3702,
+    "test_orders": 911
+  },
+  "city_mapping": {
+    "BLR": "Bengaluru",
+    "Bangalore": "Bengaluru",
+    "Bengaluru": "Bengaluru",
+    "Bombay": "Mumbai",
+    "Gurgaon": "Gurugram",
+    "Gurugram": "Gurugram",
+    "Hyd": "Hyderabad",
+    "Hyderabad": "Hyderabad",
+    "Mumbai": "Mumbai",
+    "bengaluru ": "Bengaluru",
+    "gurugram": "Gurugram",
+    "hyderabad ": "Hyderabad",
+    "mumbai": "Mumbai"
+  },
+  "cleaning_counts": {
+    "cancelled_orders": 8725,
+    "city_normalized_rows": 102281,
+    "cleaned_non_test_rows": 338205,
+    "delivered_orders": 319394,
+    "exact_duplicate_extra_rows": 1133,
+    "existing_ist_timestamps_preserved": 237072,
+    "raw_rows": 340249,
+    "refund_transactions": 10086,
+    "test_orders_removed": 911,
+    "utc_timestamps_converted": 102044
+  },
+  "duplicate_policy": {
+    "exact_duplicate": "Remove extra rows where every source column is equal.",
+    "refund_link": "Remove -R suffix to form original_order_id.",
+    "repeated_order_id": "Never remove solely because order_id repeats."
+  },
+  "processed_files": {
+    ".gitkeep": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cancelled_orders.csv": {
+      "bytes": 1699299,
+      "sha256": "0bb58350450bdce2e6c9cb4430dd591aa990e16661fd9fd5fbabc7d4fb2cf334"
+    },
+    "cleaned_orders.csv": {
+      "bytes": 66967988,
+      "sha256": "b81c3e24581122f258d3ccd8efb21b2b90faf6917a23fc0904ef3aeb1c53e07c"
+    },
+    "cost_rider_by_hour.csv": {
+      "bytes": 211,
+      "sha256": "6d4bab87ca97113c7106ea77c9e4fd7d77c2de56af7c33a0aa233084f3b8411f"
+    },
+    "customers.csv": {
+      "bytes": 1547146,
+      "sha256": "4af80f2992706e64ea9abff804a9d344cbc4cb17751559f64837eca4210c4ffa"
+    },
+    "delivered_orders.csv": {
+      "bytes": 63308531,
+      "sha256": "bc6707b22332131b0abc15ac1c96af3f5aaed950aafab0ff5496aab48a238957"
+    },
+    "experiment_assignment.csv": {
+      "bytes": 1260632,
+      "sha256": "182656e2e3507e645a81d0cae4db6ed1ca9b62e2fe2dc2dc66b74d426d641bdc"
+    },
+    "manifest.json": {
+      "bytes": 4381,
+      "sha256": "9a3cfa261c79f6c73808431fae30396e302f82e16cce1485f028b9d5a568f2b3"
+    },
+    "refund_transactions.csv": {
+      "bytes": 2303585,
+      "sha256": "89879a7e284c4db055e6e6b01b1d4a5e91440fc08c935f205255137c5fa0840e"
+    },
+    "riders.csv": {
+      "bytes": 6271,
+      "sha256": "b9d06e1caf1133dc509914405b1e3afed10a5058fb60389746660dcb9470e243"
+    },
+    "stores.csv": {
+      "bytes": 897,
+      "sha256": "6dc6478d04a2f28deb05c64858889a3d90462f217515a92bef0ef678055fe623"
+    },
+    "test_orders.csv": {
+      "bytes": 179099,
+      "sha256": "b12fbdef82392bb6c7abce2ccbdfde21da7624e8c55480b68d31461bec66373e"
+    },
+    "transformation_audit.csv": {
+      "bytes": 108567649,
+      "sha256": "97f6c1b7c5e6444bfc4971af8e47623722f5d4cd83d0aea36060bf4f5e562b89"
+    }
+  },
+  "source_files": {
+    "cost_rider_by_hour.csv": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340",
+    "cost_sheet.json": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7",
+    "customers.csv": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a",
+    "experiment_assignment.csv": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721",
+    "orders.csv": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+    "riders.csv": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9",
+    "stores.csv": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+  },
+  "timestamp_policy": {
+    "app": "timezone-naive app timestamps are preserved and marked IST",
+    "legacy_pos": "Z suffix is UTC; convert to Asia/Kolkata (+05:30)"
+  }
+}
