@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from dashboard.data_loader import load_data
+from dashboard.data_loader import load_data, read_required_csv
 from src.config import LAUNCH_DATE, REPORTING_END_DATE
 
 
@@ -120,6 +120,17 @@ def test_sql_files_are_available_and_all_questions_exist() -> None:
     assert connection.execute(
         "SELECT COUNT(*) FROM delivered_orders"
     ).fetchone()[0] == 1
+
+
+def test_missing_required_dataset_error_names_file() -> None:
+    missing_path = ROOT / "data" / "processed" / "missing_dashboard_data.csv"
+
+    try:
+        read_required_csv(missing_path)
+    except FileNotFoundError as exc:
+        assert "missing_dashboard_data.csv" in str(exc)
+    else:
+        raise AssertionError("Missing required dataset did not raise FileNotFoundError")
 
 
 def test_dashboard_starts_without_exceptions() -> None:

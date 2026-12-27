@@ -15,20 +15,39 @@ LAUNCH = pd.Timestamp("2026-09-28T00:00:00+05:30")
 DATA_START = pd.Timestamp("2026-08-03T00:00:00+05:30")
 
 
+def read_required_csv(path: Path) -> pd.DataFrame:
+    if not path.is_file():
+        relative_path = path.relative_to(ROOT).as_posix()
+        raise FileNotFoundError(
+            f"Missing required dashboard dataset: {relative_path}"
+        )
+    return pd.read_csv(path)
+
+
+def read_required_json(path: Path) -> dict[str, object]:
+    if not path.is_file():
+        relative_path = path.relative_to(ROOT).as_posix()
+        raise FileNotFoundError(
+            f"Missing required dashboard dataset: {relative_path}"
+        )
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
 @st.cache_data(show_spinner=False)
-def load_data() -> dict[str, pd.DataFrame]:
-    delivered = pd.read_csv(PROCESSED / "delivered_orders.csv")
-    cleaned = pd.read_csv(PROCESSED / "cleaned_orders.csv")
-    refunds = pd.read_csv(PROCESSED / "refund_transactions.csv")
-    cancelled = pd.read_csv(PROCESSED / "cancelled_orders.csv")
-    customers = pd.read_csv(PROCESSED / "customers.csv")
-    stores = pd.read_csv(PROCESSED / "stores.csv")
-    assignment = pd.read_csv(PROCESSED / "experiment_assignment.csv")
-    rider_cost = pd.read_csv(RAW / "cost_rider_by_hour.csv")
-    raw_orders = pd.read_csv(RAW / "orders.csv")
-    cleaning_summary = pd.read_csv(ROOT / "reports" / "cleaning_validation_summary.csv")
-    experiment = pd.read_csv(ROOT / "reports" / "experiment_results.csv")
-    answers = pd.read_csv(ROOT / "reports" / "12_business_answers.csv")
+def load_data() -> dict[str, object]:
+    delivered = read_required_csv(PROCESSED / "delivered_orders.csv")
+    cleaned = read_required_csv(PROCESSED / "cleaned_orders.csv")
+    refunds = read_required_csv(PROCESSED / "refund_transactions.csv")
+    cancelled = read_required_csv(PROCESSED / "cancelled_orders.csv")
+    customers = read_required_csv(PROCESSED / "customers.csv")
+    stores = read_required_csv(PROCESSED / "stores.csv")
+    assignment = read_required_csv(PROCESSED / "experiment_assignment.csv")
+    rider_cost = read_required_csv(RAW / "cost_rider_by_hour.csv")
+    raw_orders = read_required_csv(RAW / "orders.csv")
+    cleaning_summary = read_required_csv(ROOT / "reports" / "cleaning_validation_summary.csv")
+    experiment = read_required_csv(ROOT / "reports" / "experiment_results.csv")
+    answers = read_required_csv(ROOT / "reports" / "12_business_answers.csv")
 
     for frame in (delivered, refunds, cancelled):
         frame["timestamp"] = pd.to_datetime(frame["created_at_ist"], format="ISO8601", utc=False)
@@ -63,8 +82,7 @@ def load_data() -> dict[str, pd.DataFrame]:
     )
     delivered["rider_cost"] = delivered["hour"].map(rider_lookup)
 
-    with (RAW / "cost_sheet.json").open("r", encoding="utf-8") as handle:
-        costs = json.load(handle)
+    costs = read_required_json(RAW / "cost_sheet.json")
 
     return {
         "delivered": delivered,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -55,7 +56,19 @@ def load_cached_data():
     return load_data()
 
 
-data = load_cached_data()
+try:
+    data = load_cached_data()
+except FileNotFoundError as exc:
+    st.error(str(exc))
+    st.stop()
+except (
+    pd.errors.EmptyDataError,
+    pd.errors.ParserError,
+    UnicodeDecodeError,
+    json.JSONDecodeError,
+) as exc:
+    st.error(f"Required dashboard data could not be parsed: {exc}")
+    st.stop()
 delivered = data["delivered"]
 refunds = data["refunds"]
 
